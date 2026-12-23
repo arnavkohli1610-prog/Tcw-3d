@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Chandigarh Walk, from the drawings</title>
+<meta name="claude:search" content="Interactive 3D model of The Chandigarh Walk, an open-air retail street, built from the architect's layout plan and facade elevations. Orbit the mall, switch between day and dusk, peel back floors, tap any showroom for its number, size and level, or play a camera tour. Also called the TCW 3D mall model or showroom finder.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--pl:rgba(46,41,42,.9);--solid:#2e292a;--ink:#f7f1e7;--mut:#cbbfb2;--acc:#b9572a;--on:#fff;--line:rgba(255,255,255,.14);--sky:#b9c9d3;--face:"Josefin Sans",Futura,"Century Gothic",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:clip;background:var(--sky);color:var(--ink);font:400 16px/1.4 var(--face)}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;padding:4px 14px 0;white-space:nowrap}
+button:focus-visible{outline:2px solid var(--on);outline-offset:-3px}
+#top{position:fixed;top:12px;left:12px;right:12px;display:flex;gap:8px;justify-content:space-between;align-items:flex-start;pointer-events:none}
+#top>*{pointer-events:auto}h1{margin:0;font-weight:600;font-size:17px;line-height:1.1;padding:15px 16px 11px;white-space:nowrap;background:var(--pl)}
+.seg{display:flex;background:var(--pl)}[aria-pressed=true]{background:var(--acc);color:var(--on)}
+#bot{position:fixed;left:0;right:0;bottom:0;background:var(--pl);padding-bottom:6px}
+.row{display:flex;overflow-x:auto;scrollbar-width:none}.row button{flex:none}.row::-webkit-scrollbar{display:none}#levels{border-bottom:1px solid var(--line)}
+#card{position:fixed;left:12px;bottom:112px;width:min(330px,calc(100% - 24px));background:var(--pl);padding:16px 18px}
+#card h2{margin:0;font-size:30px;line-height:1.1;font-weight:600}#card p{margin:2px 0 10px;color:var(--mut)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0}dt{color:var(--mut)}dd{margin:0;font-weight:600}
+#cX{position:absolute;right:2px;top:2px;font-size:22px}#cGo{margin-top:12px;background:var(--acc);width:100%}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--solid);font-size:22px;padding:24px;text-align:center}
+dialog{background:var(--solid);color:var(--ink);border:0;padding:22px 24px;max-width:560px;width:calc(100% - 24px);max-height:84vh;overflow:auto}dialog h2{margin:0 0 10px;font-size:26px}dialog h3{margin:16px 0 2px;font-size:18px}dialog p{margin:0 0 6px;color:var(--ink)}dialog button{background:var(--acc);margin-top:14px}dialog::backdrop{background:rgba(0,0,0,.5)}
+#sun{position:fixed;left:12px;right:12px;bottom:112px;max-width:460px;background:var(--pl);padding:14px 18px 12px}#sun p{margin:0;display:flex;justify-content:space-between;gap:12px}#clock{font-weight:600;font-size:24px}#alt{color:var(--mut);padding-top:6px}
+#time{width:100%;height:44px;margin:0;accent-color:var(--acc)}#season{display:flex;margin:0 -18px -12px;border-top:1px solid var(--line)}#season button{flex:1;padding-inline:4px}
+#cmp{position:fixed;left:12px;top:64px;width:48px;height:48px;border-radius:50%;background:var(--pl);pointer-events:none}#cmp svg{display:block;width:48px;height:48px}
+.tour #bot,.tour h1,.tour #card,.tour #bInfo,.tour #lt,.tour #sun,.tour #cmp{visibility:hidden}
+@media(min-width:900px){#bot{display:flex;justify-content:space-between;padding:0}#levels{border:0}#card,#sun{bottom:64px}}
+@media(max-width:480px){#top>div{flex-direction:column;align-items:flex-end}h1{font-size:15px;padding-inline:12px}.seg button{padding-inline:10px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#cBr{font-size:17px;margin:6px 0 0;opacity:.7}#cBr.on{opacity:1;font-weight:600}#cNote{margin:2px 0 0;opacity:.8}</style></head><body>
+<canvas id="c" aria-label="3D model of The Chandigarh Walk. Drag to orbit, pinch to zoom, tap a showroom."></canvas>
+<div id="top"><h1>The Chandigarh Walk</h1><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><div class="seg" id="lt"><button id="bSun" aria-expanded="false" aria-controls="sun">Sun</button><button id="bDay" aria-pressed="true">Day</button><button id="bDusk" aria-pressed="false">Dusk</button></div><div class="seg"><button id="bHD" aria-pressed="false" aria-label="High quality">HD</button><button id="bTour">Play tour</button><button id="bInfo">Accuracy</button></div></div></div>
+<section id="card" hidden aria-live="polite"><button id="cX" aria-label="Close">×</button><h2 id="cNo"></h2><p id="cWhere"></p><p id="cBr"></p><p id="cNote" hidden></p><dl><dt>Size on plan</dt><dd id="cSize"></dd><dt>Area</dt><dd id="cArea"></dd><dt>Floor level</dt><dd id="cLvl"></dd><dt>Clear height</dt><dd>13'-3"</dd></dl><button id="cGo">Go to this shop</button></section>
+<section id="sun" hidden aria-label="Sun position"><p><span id="clock"></span><span id="alt"></span></p><input id="time" type="range" min="5.5" max="20.5" step="0.25" value="16" aria-label="Time of day"><div id="season" role="group" aria-label="Season"><button data-v="jun">21 June</button><button data-v="mar">21 March</button><button data-v="dec">21 December</button></div></section>
+<div id="cmp" aria-hidden="true"><svg viewBox="0 0 48 48"><g id="needle" style="transform-origin:24px 24px"><path d="M24 7l5 17H19z" fill="#e2703c"/><path d="M24 41l5-17H19z" fill="#cbbfb2"/></g></svg></div>
+<div id="bot"><div class="row" id="levels" role="group" aria-label="Floor"></div><div class="row" id="views" role="group" aria-label="Camera views"></div></div>
+<dialog id="info"><h2>What this model is built from</h2>
+<h3>Measured from the drawings</h3><p>Plan: Rajat Arch Studio layout plan, 28-04-2026. Block positions, 51 numbered shops plus BK-01 to BK-03, columns, stairs, lifts, steps, fountains, kiosks, ramps, 146 parked cars, 77 Terminalia trees, 13 shade trees, the planters and fountain dividers, the three-step planters on both sides of each court stair (width from the plan; heights are our estimate), brands by shop and floor, with the logo files you sent (owner's zoning sheet, 20 December 2026; KFC is marked proposed on it). Café, restaurant and office furniture, food and the woman come from the model files you sent; seating layouts and colour schemes are our choice. The Haldiram's hall is our own design, informed by published photos of a 2021 Delhi outlet, not an approved Haldiram's plan, the garden palms and the entry sign's bed.</p><p>Washrooms: every wall, door, cubicle, basin and urinal in Blocks A and B, and the toilets drawn inside the shops, sit where the layout plan and the toilet ceiling plans show them. Pillar faces and the restaurant's brackets are scaled from the elevations.</p><p>Basement: outline, columns, ramps, sumps, drains, treatment plant, water tanks and pump room from drainage sheet PH-01, 01-01-2026.</p><p>Heights: facade elevations for Blocks A to D, 26-02-2026. Lower ground −5'-6", upper ground +5'-6", Block D +2'-0", rear drive −2'-6".</p>
+<h3>Placed from satellite imagery</h3><p>True north, the highway and toll plaza, the school, the warehouses to the south and the forest to the east. Their heights are estimated.</p>
+<h3>Sun</h3><p>Calculated for the site (30.906° N, 76.546° E) in Indian time. Shadows from the mall itself follow the drawn heights. Air haze and hills are not included.</p>
+<h3>Light</h3><p>Bounced light was traced through the whole model for 2:30 pm on 21 December, for dusk and for the basement, and is read live as you move. At other times it is blended between those. The HD button draws full detail much further away; it is heavier on a phone. The picture sharpens for a moment after you stop moving.</p>
+<h3>Taken from the renders</h3><p>The four tall palms and stepped entry sign, colours and materials, roof terraces and pergolas, rooftop dining, planting types, bridge colours. Corridor marble, parking cobbles and carved brackets follow the owner's photos.</p>
+<h3>Estimated</h3><p>Basement floor level (−11'-10½", worked out from the 1:8 ramps), basement parking bays (from the earlier parking plan), and its pipes, ducts, lights and signs. The equipment inside the treatment plant and pump room.</p><p>Lamp posts: 43 proposed spots in planters and gardens, not on the drawing. Restaurant: double height, plain walls and an 8'-3" shingle roof as instructed by the owner, so it differs from its elevation sheet. Shade trees 14, 16 and 18 ft wide. First and second floor shop layouts (copied from the ground plan), washroom tiles and fittings, terrace floor height and rear facades. Shop furniture is invented: the rooms are measured, the fit-outs are not. Areas are clear length × width from the plan, not sale areas.</p><button>Close</button></dialog>
+<div id="load">Building the model…</div>
+<script src="lib/three.min.js"></script><script src="lib/OrbitControls.js"></script><script src="post.js"></script><script src="vehicles.js"></script><script src="kit.js"></script><script src="model.js"></script><script src="app.js"></script>
+</body></html>
